@@ -1,3 +1,4 @@
+import './style.css'
 import { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { loginCustomer } from '../../api/customers'
@@ -20,7 +21,7 @@ export default function Login() {
     try {
       const response = await loginCustomer(email, password)
       login(response.data.token)
-      navigate('/users')
+      navigate('/customers')
     } catch (error) {
       toast("Email ou senha inválida!")
     }
@@ -35,14 +36,16 @@ export default function Login() {
           <input type="text" id="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
         <div className="input-group">
-          <label htmlFor="senha">Senha:</label>
-          <input type="password" id="senha" required value={senha} onChange={(e) => setSenha(e.target.value)} />
+          <label htmlFor="password">Senha:</label>
+          <input type="password" id="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
-        <p>Não possui conta? <spam className="signup">Cadastre-se</spam></p>
-        <button className="button" type="submit" onClick={handleLogin}>Entrar</button>
-        <button className="button back-button" onClick={handleBackClick}>
-          Voltar
-        </button>
+        <p>Não possui conta? <span className="signup">Cadastre-se</span></p>
+        <div className='bnts'>
+          <button className="button" type="submit" onClick={handleLogin}>Entrar</button>
+          <button className="button back-button" onClick={handleBackClick}>
+            Voltar
+          </button>
+        </div>
       </form>
     </div>
   )

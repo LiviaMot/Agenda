@@ -1,11 +1,15 @@
 import express from 'express'
-import router from './router/customer.js'
+import cors from 'cors'
+import routerCustomer from './router/customer.js'
+import routerService from './router/service.js'
 import database from './config/database.js'
 
 const app = express()
+
+app.use(cors())
 app.use(express.json())
 
-app.use('/api/v1', router)
+app.use('/api/v1', routerCustomer, routerService)
 
 const port = 3000
 

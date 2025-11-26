@@ -7,7 +7,7 @@ export const getCustomers = async () => {
     return []
   }
 
-  return response.data.Customers
+  return response.data.customers
 }
 
 export const createCustomer = async (customer) => {

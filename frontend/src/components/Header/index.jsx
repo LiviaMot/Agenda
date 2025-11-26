@@ -1,17 +1,18 @@
+import './style.css'
 import { Link } from 'react-router-dom'
-import { AuthContext } from '../auth/Context'
+import { AuthContext } from '../../auth/Context'
 import { useContext } from 'react'
 
 export default function Header() {
   const { token } = useContext(AuthContext)
   return (
     <header>
-      <h1>Customer API</h1>
+      <h1>Agenda API</h1>
       <nav>
-        <Link to='/'>
-          <button>Inicio</button>
+        <Link to='/login'>
+          <button>Login</button>
         </Link>
-
+        
         {
           !token
             ? null
@@ -22,8 +23,16 @@ export default function Header() {
               </Link>
         }
 
-        <Link to='/login'>
-          <button>Login</button>
+        <Link to='/create/customer'>
+          <button>Criar</button>
+        </Link>
+
+        <Link to='/services'>
+          <button>Atendimentos</button>
+        </Link>
+
+        <Link to='/create/service'>
+          <button>Criar Agendamento</button>
         </Link>
       </nav>
     </header>
