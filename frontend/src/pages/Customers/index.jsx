@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { deleteCustomer, getCustomers } from '../../api/customers'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 
 function Customers() {
   const [ customers, setCustomers ] = useState([])
+  const navigate = useNavigate()
 
   const handleDelete = async (id) => {
     const response = await deleteCustomer(id)
@@ -31,11 +32,11 @@ function Customers() {
 
   return (
     <main>
-      <div>
+      <div className='list-group'>
         <Link to={'/create/customer'}>
-          <button>Criar</button>
+          <button className='bnt-create'>Criar</button>
         </Link>
-        <div>
+        <div className='header'>
           <label>Nome</label>
           <label>Email</label>
           <label>Ações</label>
@@ -44,10 +45,10 @@ function Customers() {
           customers.length == 0
             ? <>Não tem ninguém</>
             : customers.map(customer =>
-              <div key={customer.id}>
+              <div className='list-items' key={customer.id}>
                 <label>{ customer.name }</label>
                 <label>{ customer.email }</label>
-                <div>
+                <div className='actions'>
                   <button type='button' onClick={() => handleUpdate(customer)}>Alterar</button>
                   <button type='button' onClick={() => handleDelete(customer.id)}>Deletar</button>
                 </div>

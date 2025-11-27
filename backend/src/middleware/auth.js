@@ -6,9 +6,9 @@ export default async function authMiddleware(req, res, next) {
   try {
     const token = req.headers['authorization']
     if(!token) {
-      throw new Error("Você não tem permissão para realizar esta ação.")
+      throw new Error("Token inválido.")
     }
-    const decoded = jwt.verify(token.split(' '), JWT_SECRET)
+    const decoded = jwt.verify(token.split(' ')[1], JWT_SECRET)
 
     const customer = await ServiceCustomer.FindOne(decoded.id)
 

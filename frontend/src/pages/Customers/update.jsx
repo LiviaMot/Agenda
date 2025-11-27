@@ -1,6 +1,7 @@
+import './style.css'
 import { useEffect, useState } from "react"
 import { updateCustomer } from "../../api/customers"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 
 export default function UpdateCustomer() {
   const navigate = useNavigate()
@@ -44,21 +45,23 @@ export default function UpdateCustomer() {
 
   return (
     <main>
-      <form className="form">
-        <div>
-          <label>Nome: </label>
-          <input type="text" name="name" id="name" value={customer.name} onChange={handleChange} />
-        </div>
-        <div>
-          <label>Email: </label>
-          <input type="email" name="email" id="email" value={customer.email} onChange={handleChange} />
-        </div>
-        <div>
-          <label>Senha: </label>
-          <input type="password" name="password" id="password" value={customer.password} onChange={handleChange} />
+      <form className="form-update">
+        <div className='input-group'>
+          <div>
+            <label>Nome: </label>
+            <input type="text" name="name" id="name" value={customer.name} onChange={handleChange} />
+          </div>
+          <div>
+            <label>Email: </label>
+            <input type="email" name="email" id="email" value={customer.email} onChange={handleChange} />
+          </div>
+          <div>
+            <label>Senha: </label>
+            <input type="password" name="password" id="password" value={customer.password} onChange={handleChange} />
+          </div>
         </div>
 
-        <div className="actions">
+        <div className='bnts'>
           <button type="reset" onClick={handleReset}>Limpar</button>
           <button type="submit" onClick={handleSave}>Enviar</button>
         </div>
