@@ -24,15 +24,19 @@ export default function Header() {
         }
 
         <Link to='/create/customer'>
-          <button>Criar</button>
+          <button>Cadastrar</button>
         </Link>
+        
+        {
+          !token
+            ? null
+            : <Link to='/create/service'>
+                <button>Criar Agendamento</button>
+              </Link>
+        }
 
         <Link to='/services'>
           <button>Atendimentos</button>
-        </Link>
-
-        <Link to='/create/service'>
-          <button>Criar Agendamento</button>
         </Link>
       </nav>
     </header>

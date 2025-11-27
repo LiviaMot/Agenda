@@ -1,3 +1,4 @@
+import './style.css'
 import { useEffect, useState } from 'react'
 import { deleteService, getServices } from '../../api/services'
 import { Link, useNavigate } from 'react-router-dom'
@@ -25,7 +26,7 @@ function Services() {
   useEffect(() => {
     async function carregar() {
       const allServices = await getServices()
-      setCustomers(allServices)
+      setServices(allServices)
     }
     carregar()
   }, [])
@@ -40,7 +41,6 @@ function Services() {
           <label>Data</label>
           <label>Horário</label>
           <label>Preço</label>
-          <label>Status</label>
           <label>Ações</label>
         </div>
         {
@@ -50,8 +50,7 @@ function Services() {
               <div className='list-items' key={service.id}>
                 <label>{ service.date }</label>
                 <label>{ service.time }</label>
-                <label>{ service.price }</label>
-                <label>{ service.completed }</label>
+                <label>R$ { service.price }</label>
                 <div className='actions'>
                   <button type='button' onClick={() => handleUpdate(service)}>Alterar</button>
                   <button type='button' onClick={() => handleDelete(service.id)}>Deletar</button>

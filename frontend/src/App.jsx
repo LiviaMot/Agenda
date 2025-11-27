@@ -10,6 +10,7 @@ import Services from './pages/Services/index'
 import CreateService from './pages/Services/create'
 import { AuthProvider } from './auth/Context'
 import PrivateRoute from './Routes/PrivateRoute'
+import UpdateService from './pages/Services/update'
 
 function App() {
 
@@ -25,10 +26,12 @@ function App() {
           <Route element={<PrivateRoute />}>
             <Route path='/customers' element={<Customers />} />
             <Route path='/update/customer' element={<UpdateCustomer />} />
-
-          </Route>
+            
+            {/* Services */}
             <Route path='/services' element={<Services />} />
             <Route path='/create/service' element={<CreateService />} />
+            <Route path='/update/service' element={<UpdateService />} />
+          </Route>
         </Routes>
         <Footer />
       </AuthProvider>
