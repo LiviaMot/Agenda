@@ -3,6 +3,7 @@ import cors from 'cors'
 import routerCustomer from './router/customer.js'
 import routerService from './router/service.js'
 import database from './config/database.js'
+import './model/relations.js'
 
 const app = express()
 
